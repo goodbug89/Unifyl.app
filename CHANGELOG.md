@@ -5,6 +5,243 @@ All notable changes to Unifyl will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.7] — 2026-12-06
+
+### Added
+
+- **Size, Date Modified and Kind say more at a glance.** Size units step back
+  a point and a shade so the number reads first, and files of 1 GB or more
+  show their size in orange. Dates from today and yesterday are written as
+  words ("Today 9:41") in the brighter text colour, and dates older than a
+  month fade back. Kind starts with a dot in the file type's colour. Every
+  colour is checked against the row it sits on and kept readable; selected
+  rows are unchanged. The tooltip still shows the exact date. Turn it off in
+  Settings ▸ General ▸ "Richer size, date and kind columns".
+- **Cancel in the "already exists" dialog.** Next to Skip, Rename, Overwrite
+  if Newer and Overwrite, Cancel stops the whole copy or move: the file in
+  question and everything after it stay where they are, and what already
+  landed stays landed (and undoable). Escape now means Cancel, as it does
+  everywhere else, instead of Skip.
+- **"Only files matching" in the F5/F6 sheet.** Type a mask such as
+  `*.jpg;*.png` (exclusions after `|`) and only matching files are copied or
+  moved, including those inside the selected folders, which keep their
+  structure; folders with no match are left alone. Recent masks are one
+  click away, and ⌘Z undoes a masked move, folders it created included.
+- **Add to Queue.** The F5/F6 sheet can send a copy or move to the
+  background instead of behind the progress overlay, so you can keep
+  working. Queued operations run one after another, after whatever is
+  already copying, and show in the bar at the bottom with pause and cancel.
+- **Show Only Marked (⌃⌥M, View menu).** Narrows the list to what is marked,
+  with a bar saying so and a Show All button. Unmarking a row keeps it on
+  screen. It belongs to the tab and folder it was turned on in, and ends by
+  itself once none of its items are left.
+
+### Fixed
+
+- **A folder with one file inside came out of an archive as a file.**
+  Copying or moving such a folder out of a ZIP, 7z or other archive (F5, F6,
+  drag, or after entering the password) replaced the folder with its only
+  file, under the folder's name and without an extension — `proj/notes.txt`
+  arrived as a file called `proj`. Folders now keep their contents, and a
+  folder moved out of a password-protected archive leaves the archive whole
+  instead of only its top entry.
+- **A folder moved out of a ZIP left an empty folder of the same name
+  behind in it, and renaming a folder inside a ZIP kept a second copy under
+  the old name.** Both now take the folder and everything in it; a rename
+  changes nothing unless every file was carried over.
+- **Moving or deleting a folder of several thousand items inside a ZIP or
+  7z archive ended the app.** The names now go to the archive tool as a
+  list, however many there are. Compressing or adding 4,000 or more selected
+  items at once also ended the app; it now says to select fewer.
+- **Removing, renaming or adding an entry in a TAR archive could lose the
+  whole archive** when rebuilding it failed (a full disk, very many items):
+  the old file was deleted first. The rebuilt archive now replaces the old
+  one only once complete, and removing the last entry leaves an empty
+  archive instead of deleting it.
+- **Renaming an entry inside an archive to a name already there replaced
+  that entry** with no way back. The rename is now refused.
+- **Extract Here ▸ Replace sent a whole existing folder to the Trash**,
+  including files the archive didn't have. Only the files the archive
+  replaces go to the Trash now; folders are merged into.
+- **A locked archive left a hidden backup copy beside it** after a move,
+  delete or add that failed because of the lock.
+- **Undo after overwriting from an archive left the old version in the
+  Trash.** ⌘Z after copying or moving out of an archive over a same-named
+  item now puts the replaced file or folder back. Copies out of a
+  password-protected archive can be undone at all now. Cancel (in the
+  "already exists" dialog or the progress window), an error part-way
+  through, or an archive that can't be rewritten (locked) keeps what already
+  landed undoable — and such a move takes nothing out of the archive. Undo
+  keeps a file copied out of an archive if it was edited afterwards.
+- **Seven tag commands in the command palette were in English in every
+  language** (the colour tags set with ⌃1–⌃7). They are translated in all 15
+  languages.
+- **Copying a folder lost the contents of a subfolder next to a symbolic
+  link.** The folder after a link was created empty, with no error — copying
+  an app bundle kept 92 of its 213 files. Every subfolder is copied now, and
+  a folder with an unreadable item inside is refused before anything is
+  copied instead of arriving incomplete.
+- **Deleting or moving out an archive entry whose name has `[`, `*` or `?`
+  removed other entries.** The archive tools read the name as a pattern:
+  deleting `file[1].txt` deleted `file1.txt` and kept itself, and `a*.txt`
+  took `a.txt` and `ab.txt` with it, and renaming `q?.txt` lost `qz.txt`.
+  Names are now taken literally for delete, rename and extract in ZIP, TAR
+  and 7z — names starting with `-` too — so preview, open and drag-out of
+  such entries work as well.
+- **F5/F6 to a typed name deleted the existing file before copying.** If
+  the copy then failed, both were gone, and an F6 that only changed the
+  letter case (a.txt → A.txt) deleted the file itself. The new copy is
+  written first, the old file goes to the Trash, and ⌘Z puts it back.
+- **Overwriting with a locked file sent the old one to the Trash and left a
+  hidden copy behind.** Replacing a file with a locked (`uchg`) one via F5,
+  ⌘D, drag, paste or Folder Sync failed half-way; it now completes and keeps
+  the lock. Moving a locked file to another disk no longer leaves a second
+  copy there when the original can't be removed.
+- **Undo after an overwrite left the old file in the Trash.** ⌘Z after F5,
+  F6, ⌘D, drag, paste or a download that replaced a file now puts the old
+  version back. A file replaced by a move also reached the Trash under a
+  hidden `.ucbak_` name; it keeps its own name now.
+- **Replacing a folder on a disk without a Trash deleted it for good.**
+  ⌘D, drag, paste and F6 onto a same-named folder now refuse there and say
+  why; on disks with a Trash it still goes to the Trash.
+- **A cancelled or failed download left a cut-off file under the real
+  name.** Downloads land under a hidden name and take the real one only once
+  complete.
+- **Verify-after-move never ran, and a file still being written could be
+  moved to another disk without its end.** Moves to another disk now copy,
+  check that the original didn't change (and verify the copy when the
+  setting is on), and only then remove the original.
+- **A speed-limited copy ended the app when the source disk went away.**
+  The same unrecoverable read was in Undo's comparison, Split/Merge, the
+  encoding converter and the log viewer; all now report the error instead.
+- **Compress to TAR stored full paths, including your account name.**
+  Entries are now relative, as in ZIP. ZIP and Add to Archive stored the
+  file a symbolic link pointed to instead of the link; they keep links now.
+- **Dropping files onto a server's subfolder or onto an archive file
+  replaced same-named items without asking.** Both now show the "already
+  exists" dialog.
+- **F5, F6, ⌘D and Copy As toward a Smart Folder copied into the folder
+  shown before it.** They now refuse, as drag and paste already did.
+- **Copies kept less than Finder does.** Folders copied with F5 lost their
+  permissions, tags and dates, a speed-limited copy kept only the date and
+  permissions, and undoing an in-place edit dropped the file's tags and
+  creation date. All three now keep them.
+- **Mac App Store edition: compressed archives lost links, permissions and
+  dates.** ZIP failed outright on a folder link and TAR dated every entry
+  1970; both now store links, permissions, dates and long paths.
+- **Undo of a move said it moved back items it couldn't find.** It now
+  counts what actually came back.
+- **Moving out of an archive removed entries you chose to skip.** When the
+  "already exists" dialog said Skip, the file was not extracted but was
+  still deleted from the archive. Only what actually landed is removed now,
+  for password-protected archives too, whose folders used to stay behind.
+  A copy out of an archive can now be undone with ⌘Z.
+- **Shift+F8 inside an archive deleted a real file next to it.** Permanent
+  delete used the archive's placeholder path, which names a file beside the
+  archive; it now deletes from the archive, with the usual confirmation.
+- **The cursor jumped after a delete or move.** It kept the row number, so
+  deleting the last file threw it to the top, and a file arriving above it
+  moved it onto a different one. It now stays on its file and, when that
+  file is gone, lands on the next one.
+- **Paste (⌘V) never asked about a same-named file.** It renamed silently;
+  it now asks like every other copy and move. Pasting into an archive, a
+  server or a folder's own subfolder is refused with a reason instead of
+  landing somewhere else or failing half-way, a cut refreshes the panel it
+  came from, and a copied paste unmarks its sources.
+- **Download and upload overwrote without asking.** Both now show the
+  "already exists" dialog, a replaced local file goes to the Trash after the
+  new one has fully arrived, and a download can be undone with ⌘Z.
+- **Copying into an archive replaced entries without asking.** F5 into an
+  archive and a drop onto an open archive now ask first, Rename adds the file
+  under a new name, and F6 into an archive moves only what went in.
+- **Compress into a name that already existed changed that archive, and
+  Cancel deleted it.** zip added the files to the existing archive, and
+  cancelling removed the archive outright. The dialog now asks for another
+  name instead.
+- **⌘D and drag-and-drop deleted the file they overwrote.** F5 sent it to the
+  Trash; ⌘D, drag-copy and drag-move replaced it for good. All of them use
+  the Trash now.
+
+- **F6 didn't ask when the destination already had a file of the same
+  name.** The move behind F6's confirm sheet had no conflict handling at all:
+  it stopped with "Move failed: file exists", and the files after it in the
+  selection never moved. F5 into the same folder asked. Both move paths now
+  share one conflict step, so F6 asks the same question F5 does.
+- **Copying left the copied files marked in the source panel.** As in Total
+  Commander, each file is now unmarked once it has been copied — by F5, ⌘D,
+  the menu, drag and drop, paste, Copy As, Shift+F5, an upload or download,
+  or a copy out of or into an archive.
+  Files that were skipped or failed stay marked so they can be tried again,
+  and Num / brings the marks back.
+- **Drag and drop ran with no progress and no Cancel.** A drop now shows
+  the same overlay as F5, with a count, a byte bar and Cancel. Cancel stops
+  between items, and a file being drag-copied stops part-way with the
+  partial copy removed.
+- **Moving out of an archive, and copying into one, couldn't be undone.**
+  ⌘Z after a move out of an archive moves the extracted copies to the Trash
+  and puts the entries back in the archive; after F5, a drop or ⌘V into an
+  archive it puts the archive back as it was. Archives over 1 GB are not
+  backed up and stay without undo, as before.
+- **Extract Here's Replace deleted the files it replaced.** They go to the
+  Trash now, come back if the extraction fails, and stay where they are if
+  the password prompt is cancelled.
+- **Dragging a file out of an archive onto a same-named file deleted that
+  file first.** The new copy is written in full before the old file moves
+  to the Trash.
+- **Natural-language copy and move stopped at the first existing name.**
+  They now run through the F5/F6 engine: they ask about names that already
+  exist, show progress, refuse a folder into itself and can be undone.
+- **Folder Sync couldn't be undone.** ⌘Z after a sync moves the files it
+  wrote on this Mac to the Trash and puts back the versions they replaced.
+  Files written to a server are not part of the undo.
+- **⌘D and ⇧⌘D into an open archive landed next to it.** With the other
+  panel inside an archive, Copy and Move to Opposite Panel (and the menu and
+  palette commands) put the files in the folder holding the archive. They
+  now go into the archive, asking about existing names like F5 does.
+- **After ⌘Z, a panel showing an archive's contents still showed the old
+  list.** It re-reads the archive now and stays in the same subfolder.
+- **Permanent delete and remote delete left the other panel stale.** Both
+  panels refresh, including after a remote delete that failed part-way.
+- **The progress count included folders.** Copying three photos in two
+  folders read "4 / 5 files"; it counts files now, and an unmasked move
+  counts the items being moved rather than everything inside them.
+- **A failed overwrite deleted the file it was replacing.** When ⌘D or a
+  menu copy onto an existing file failed part-way (a full disk, an unreadable
+  source), the clean-up removed the old version too, and a hidden temporary
+  copy could stay behind. The old file now stays where it was.
+- **A copy that failed part-way left a truncated file under the real name.**
+  F5 and drag-and-drop now remove the partial file after any failure, not
+  only after Cancel.
+- **Replacing a folder with a file or a link deleted the folder outright.**
+  F5's Overwrite sends what it replaces to the Trash in this case too.
+- **Undo backups of archives and edited files stayed in your folders.** Every
+  archive change and in-place edit keeps a hidden copy so ⌘Z can restore it;
+  they were never removed after quitting, or when an archive change failed.
+  They now go when the app quits, when Undo History is cleared, and on the
+  next launch after a crash.
+- **⌘Z could overwrite later changes with an older backup.** Undoing an
+  archive change or an in-place edit (hex, metadata, text tools) now leaves
+  the file alone when it was changed since, and an archive move is not
+  undone at all when its backup is gone, rather than trashing the extracted
+  files first.
+- **Archive listings misread some names.** A file whose name ends in a space
+  lost the space (so it could not be extracted on its own), and a tar made on
+  a machine whose user or group name contains a space ("Domain Users") listed
+  every entry under a wrong path.
+- **A failed move could leave the file it was replacing hidden.** When a move
+  onto an existing item failed after its copy had landed, the old item stayed
+  as an invisible `.ucbak_` file; it goes to the Trash now. Paste and
+  Directory Compare sync no longer leave a hidden temporary file when a copy
+  fails.
+- **Add to Queue ran at once for a single renamed item.** It now waits for
+  the transfer in progress, like every other queued copy or move.
+- **A failed Extract Here didn't say where the replaced files went.** When
+  some could not be put back, the error names them and says they are in the
+  Trash.
+- **Marked names and the size/date columns were hard to read on some
+  themes.** On the cursor row, marked names fell to about 2:1 contrast in
+  Nord, Solarized and Gruvbox. Both colours are now lifted just enough to
+  read on every row, keeping their hue.
 ## [2.0.6] — 2026-11-28
 
 ### Fixed
@@ -2490,7 +2727,8 @@ Initial public release.
 - **Themes & customization**: 12 built-in themes, custom editor, SVG icon packs, 120+ keyboard shortcuts.
 - **Cloud & remote**: FTP, SFTP, WebDAV, S3, Google Drive, Dropbox, OneDrive.
 
-[Unreleased]: https://github.com/goodbug89/Unifyl.app/compare/v2.0.6...HEAD
+[Unreleased]: https://github.com/goodbug89/Unifyl.app/compare/v2.0.7...HEAD
+[2.0.7]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.7
 [2.0.6]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.6
 [2.0.4]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.4
 [2.0.3]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.3
