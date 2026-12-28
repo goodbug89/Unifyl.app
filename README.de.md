@@ -42,7 +42,7 @@ Unifyl ist der Zweipanel-Dateimanager für macOS, der professionelle Power-Tools
 - **Downloads-Autopilot** (neu in 2.0, Pro) — beobachtet Downloads und jeden hinzugefügten Ordner, schlägt für jede neue Datei einen Ordner vor und bewegt nichts ohne deine Freigabe; ⌘Z macht es rückgängig. Dateinamen werden in jeder Sprache abgeglichen.
 - **Zweipanel** — Zwei Panels nebeneinander oder übereinander, Tabs, Arbeitsbereiche, Terminalbereich und Schnellterminal (nur Direkt-Download)
 - **KI-gestützt** — Semantische Suche, KI-Umbenennung, intelligente Tags, Duplikat-Erkennung — alles lokal auf dem Mac mit Apples Frameworks Natural Language und Vision
-- **Remote & Cloud** — FTP, SFTP, WebDAV, SMB, S3, Google Drive, Dropbox, OneDrive, Docker, Kubernetes
+- **Remote & Cloud** — FTP, SFTP, WebDAV, SMB, S3, Google Drive, Dropbox, OneDrive, Docker
 - **Professionelle Werkzeuge** — Mehrfach-Umbenennen, Text/Binär/Bildvergleich, Verzeichnissynchronisation, 3-Wege-Merge, EXIF-Stapeleditor
 - **Archive als virtuelle Ordner** — ZIP, 7z, TAR, GZ, BZ2, XZ, ZSTD, RAR (inkl. automatischer Kodierungserkennung für CJK-Legacy-ZIPs)
 - **Tastatur zuerst** — Befehlspalette, Total-Commander-kompatible Tasten, über 120 frei belegbare Kurzbefehle
@@ -74,7 +74,7 @@ Auch im [Mac App Store](https://apps.apple.com/app/unifyl/id6773977314?mt=12) er
 | Remote-Verbindungen | FTP, SFTP | Alle Protokolle + Cloud-Speicher |
 | Archive | ZIP | ZIP, 7z, TAR, GZ, BZ2, XZ, ZSTD, RAR, **ALZ** |
 
-> **Hinweis zur Edition.** Die Mac-App-Store-Version läuft in der Sandbox und enthält kein Git-Panel, kein Docker/Kubernetes, keine SSH-Tunnel, kein Inline-Terminal, keine Port- und Prozess-Viewer und keine ffmpeg-basierte Medienkonvertierung — macOS erlaubt das dort nicht. Alles andere ist identisch, und Pro kostet auf beiden Wegen dasselbe einmalig. Wählen Sie den Direkt-Download, wenn Sie eines davon brauchen.
+> **Hinweis zur Edition.** Die Mac-App-Store-Version läuft in der Sandbox und enthält kein Git-Panel, kein Docker, keine SSH-Tunnel, kein Inline-Terminal, keine Port- und Prozess-Viewer und keine ffmpeg-basierte Medienkonvertierung — macOS erlaubt das dort nicht. Alles andere ist identisch, und Pro kostet auf beiden Wegen dasselbe einmalig. Wählen Sie den Direkt-Download, wenn Sie eines davon brauchen.
 
 Einmaliger Kauf, kein Abo. Kostenloser Download im Mac App Store (Pro per In-App-Kauf, an Ihre Apple-ID gebunden mit Familienfreigabe) oder als Direkt-Download (Pro über LemonSqueezy, nutzbar auf bis zu 3 Geräten). 14 Tage kostenlose Pro-Testphase beim ersten Start.
 

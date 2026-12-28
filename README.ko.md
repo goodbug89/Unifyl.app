@@ -19,7 +19,7 @@ Unifyl은 전문가용 파워 툴과 로컬 AI 지능을 결합한 macOS 듀얼 
 - **다운로드 오토파일럿** (2.0 신기능, Pro) — 다운로드 폴더와 추가한 폴더를 지켜보다가 새 파일마다 갈 폴더를 제안하며, 승인 전에는 아무것도 옮기지 않습니다. ⌘Z로 되돌릴 수 있습니다. 어떤 언어의 파일 이름이든 맞춰 봅니다.
 - **듀얼 패인** — 두 패널 좌우 또는 상하 배치, 탭, 워크스페이스, 터미널 패널과 빠른 터미널 (직접 다운로드 전용)
 - **AI 기반** — 시맨틱 검색, AI 리네임, 스마트 태깅, 중복 탐지 — 모두 Apple의 Natural Language·Vision 프레임워크로 Mac에서 실행
-- **원격 & 클라우드** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker/Kubernetes
+- **원격 & 클라우드** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker
 - **전문 도구** — 일괄 이름 바꾸기, 텍스트/바이너리/이미지 비교, 디렉터리 동기화, 3-way 머지, EXIF 일괄 편집
 - **아카이브를 가상 폴더로** — ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR (CJK 레거시 ZIP 자동 인코딩 감지 포함)
 - **키보드 우선** — 명령 팔레트, Total Commander 호환 키, 120개 이상의 재맵 가능한 단축키
@@ -37,16 +37,16 @@ Unifyl은 전문가용 파워 툴과 로컬 AI 지능을 결합한 macOS 듀얼 
 |---|---|---|
 | 패인 레이아웃 | 두 패널, 좌우 또는 상하 배치 | (동일) |
 | 탭 & 워크스페이스 | 무제한 | (동일) |
-| 검색 | 파일명 + Spotlight + CJK 다국어 | + 본문 검색 (정규식) |
+| 검색 | 파일명 + Spotlight + CJK 다국어 | + 본문 검색 |
 | 원격 연결 | FTP, SFTP | + FTPS, WebDAV, SMB, 모든 클라우드 (Google Drive, Dropbox, OneDrive, S3, B2, GCS, Azure Blob) |
-| 아카이브 | ZIP 읽기 | + ZIP/7z/TAR/RAR 쓰기 + in-place 수정 + ALZ |
+| 아카이브 | ZIP 읽기 | + ZIP/7z/TAR 쓰기 + in-place 수정 + ALZ |
 | 비교 & 동기화 | — | 파일 diff, 폴더 diff, 폴더 동기화, 3-way merge |
 | Multi-rename | — | 정규식 + EXIF + AI 제안 + 프리셋 |
 | AI 도구 | — | 시맨틱 검색, 자동 분류, AI 리네임, 중복 검출, 요약 (모두 온디바이스) |
 | 무료로는 안 되는 일 | — | 두 폴더 일치 증명 · 수백 개 일괄 리네임 · 파일 내용 검색 · 전체 클라우드 · 히트맵, hex editor, file X-ray 등 + Git 패널·Docker·SSH 터널 *(직접 다운로드 전용)* |
 | 테마 / UI | 12 빌트인 테마 + 15개 언어 + 함수 키 바 + Quick Look | (동일) |
 
-> **에디션 안내.** Mac App Store 빌드는 샌드박스이며 Git 패널, Docker/Kubernetes, SSH 터널, 인라인 터미널, 포트·프로세스 뷰어, ffmpeg 기반 미디어 변환을 포함하지 않습니다 — macOS가 그곳에서 금지합니다. 나머지는 동일하고 Pro 가격도 양쪽 모두 같은 일회성 결제입니다. 위 기능이 필요하면 직접 다운로드를 선택하세요.
+> **에디션 안내.** Mac App Store 빌드는 샌드박스이며 Git 패널, Docker, SSH 터널, 인라인 터미널, 포트·프로세스 뷰어, ffmpeg 기반 미디어 변환을 포함하지 않습니다 — macOS가 그곳에서 금지합니다. 나머지는 동일하고 Pro 가격도 양쪽 모두 같은 일회성 결제입니다. 위 기능이 필요하면 직접 다운로드를 선택하세요.
 
 **일회성 구매. 구독 없음. 한 번 결제하고 그 Mac에서 평생 사용.**
 Direct (LemonSqueezy — Apple Pay/카드, 3대 디바이스 전이 가능) 또는

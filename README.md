@@ -89,8 +89,7 @@
 - FTP, FTPS, SFTP (PPK, FIDO2, 2FA), WebDAV, SMB (requires Samba)
 - Amazon S3, Backblaze B2, Google Cloud Storage, Azure Blob
 - Google Drive, Dropbox, OneDrive, iCloud Drive
-- Docker container and Kubernetes pod browsing
-- iOS/Android device connectivity
+- Docker container browsing
 
 ### :wrench: Professional Tools
 
@@ -114,7 +113,7 @@
 - Macro recorder: record file operations, save, replay with variables
 - Multi-panel workspace layouts: save and restore tab arrangements
 - File operation scheduler with cron-based automation
-- Checksums: CRC32, MD5, SHA-1/256/512, SHA-3, BLAKE3
+- Checksums: CRC32, MD5, SHA-1/256/512
 - App uninstaller with leftover cleanup
 - Automation engine: Shell, AppleScript, JavaScript (JXA)
 
@@ -123,7 +122,7 @@
 - Git integration panel: status, stage/unstage, commit, push/pull, inline diff
 - SSH tunnel manager: save port forwarding profiles, start/stop tunnels
 - Docker container file editing with auto-sync
-- Process map, port viewer, environment manager, REST API explorer
+- Process map, port viewer
 
 ### :art: Customizable Themes
 
@@ -176,16 +175,16 @@ the full power-user feature set.
 |---|---|---|
 | Pane layouts | Two panels, side by side or stacked | (same) |
 | Tabs & workspaces | Unlimited | (same) |
-| Search | Filename + Spotlight + CJK multilingual | + in-file content search (regex) |
+| Search | Filename + Spotlight + CJK multilingual | + in-file content search |
 | Remote connections | FTP, SFTP | + FTPS, WebDAV, SMB, all cloud (Google Drive, Dropbox, OneDrive, S3, B2, GCS, Azure Blob) |
-| Archives | ZIP read | + ZIP/7z/TAR/RAR write + modify in place + ALZ |
+| Archives | ZIP read | + ZIP/7z/TAR write + modify in place + ALZ |
 | Compare & sync | — | File diff, directory diff, folder sync, 3-way merge |
 | Multi-rename | — | Regex + EXIF + AI suggestions + presets |
 | AI tools | — | Semantic search, auto-classify, AI rename, dedup, summarization (all on-device) |
 | What Free can't do | — | Prove two folders match · rename hundreds at once · search inside files · every cloud · heatmap, hex editor, file X-ray … plus Git panel, Docker and SSH tunnel *(direct download only)* |
 | Themes | All 12 built-in + 15 locales + Function Key Bar + Quick Look | (same) |
 
-> **Edition note.** The Mac App Store build is sandboxed and does not include the Git panel, Docker/Kubernetes, SSH tunnels, the inline terminal, the port and process viewers, or ffmpeg-based media conversion — macOS forbids them there. Everything else is identical, and Pro is the same one-time price on both. Choose the direct download if you need any of those.
+> **Edition note.** The Mac App Store build is sandboxed and does not include the Git panel, Docker, SSH tunnels, the inline terminal, the port and process viewers, or ffmpeg-based media conversion — macOS forbids them there. Everything else is identical, and Pro is the same one-time price on both. Choose the direct download if you need any of those.
 
 **One-time purchase. No subscription. Pay once, own it forever on
 that Mac.** Direct purchase via LemonSqueezy (Apple Pay, card,

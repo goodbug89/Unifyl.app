@@ -19,7 +19,7 @@ Unifyl là trình quản lý tệp hai cửa sổ cho macOS, kết hợp công c
 - **Tự động dọn thư mục Tải về** (mới trong 2.0, Pro) — theo dõi thư mục Tải về và các thư mục bạn thêm, đề xuất thư mục cho mỗi tệp mới và không di chuyển gì cho đến khi bạn chấp thuận; ⌘Z hoàn tác. Tên tệp ở bất kỳ ngôn ngữ nào cũng được so khớp.
 - **Hai cửa sổ** — Hai bảng đặt cạnh nhau hoặc xếp trên dưới, các tab, không gian làm việc, Bảng Terminal và Terminal nhanh (chỉ bản tải trực tiếp)
 - **Hỗ trợ bởi AI** — Tìm kiếm theo ngữ nghĩa, đổi tên bằng AI, gắn thẻ thông minh, phát hiện trùng lặp — tất cả chạy cục bộ trên Mac bằng các framework Natural Language và Vision của Apple
-- **Từ xa & đám mây** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker/Kubernetes
+- **Từ xa & đám mây** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker
 - **Công cụ chuyên nghiệp** — Đổi tên hàng loạt, so sánh văn bản/nhị phân/hình ảnh, đồng bộ thư mục, hợp nhất 3 hướng, chỉnh sửa EXIF hàng loạt
 - **Tệp nén thành thư mục ảo** — ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR (bao gồm tự động phát hiện mã hóa ZIP CJK cũ)
 - **Bàn phím ưu tiên** — Bảng lệnh, phím tương thích Total Commander, hơn 120 phím tắt có thể gán lại
@@ -36,7 +36,7 @@ Unifyl là trình quản lý tệp hai cửa sổ cho macOS, kết hợp công c
 | Kết nối từ xa | FTP, SFTP | Tất cả giao thức + đám mây |
 | Tệp nén | ZIP | ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR/**ALZ** |
 
-> **Lưu ý về các bản.** Bản Mac App Store chạy trong sandbox và không bao gồm bảng Git, Docker/Kubernetes, đường hầm SSH, terminal tích hợp, trình xem cổng và tiến trình, hay chuyển đổi media dựa trên ffmpeg — macOS không cho phép ở đó. Mọi thứ khác đều giống nhau, và Pro có cùng mức giá trả một lần ở cả hai bên. Hãy chọn tải trực tiếp nếu bạn cần một trong số đó.
+> **Lưu ý về các bản.** Bản Mac App Store chạy trong sandbox và không bao gồm bảng Git, Docker, đường hầm SSH, terminal tích hợp, trình xem cổng và tiến trình, hay chuyển đổi media dựa trên ffmpeg — macOS không cho phép ở đó. Mọi thứ khác đều giống nhau, và Pro có cùng mức giá trả một lần ở cả hai bên. Hãy chọn tải trực tiếp nếu bạn cần một trong số đó.
 
 Mua một lần, không đăng ký. Tải miễn phí trên Mac App Store (Pro qua mua trong ứng dụng, gắn với Apple ID kèm Chia sẻ trong gia đình) hoặc tải trực tiếp (Pro qua LemonSqueezy, dùng được trên tối đa 3 thiết bị). Dùng thử Pro miễn phí 14 ngày khi mở lần đầu.
 

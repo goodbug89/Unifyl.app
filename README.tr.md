@@ -19,7 +19,7 @@ Unifyl, profesyonel araçları yerel cihaz üstü AI ile birleştiren macOS içi
 - **İndirilenler Otopilotu** (2.0'da yeni, Pro) — İndirilenler'i ve eklediğiniz klasörleri izler, her yeni dosya için bir klasör önerir ve siz onaylamadan hiçbir şeyi taşımaz; ⌘Z geri alır. Dosya adları her dilde eşleştirilir.
 - **Çift bölme** — Yan yana ya da üst üste iki panel, sekmeler, çalışma alanları, Terminal Paneli ve Hızlı Terminal (yalnızca doğrudan indirme sürümünde)
 - **AI destekli** — Anlamsal arama, AI ile yeniden adlandırma, akıllı etiketleme, yinelenenleri tespit — tümü Apple'ın Natural Language ve Vision çerçeveleriyle Mac üzerinde yerel
-- **Uzaktan & bulut** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker/Kubernetes
+- **Uzaktan & bulut** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker
 - **Profesyonel araçlar** — Toplu yeniden adlandırma, metin/ikili/resim karşılaştırma, dizin eşitleme, 3 yönlü birleştirme, EXIF toplu düzenleme
 - **Arşivler sanal klasör olarak** — ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR (eski CJK ZIP'lerinin otomatik kodlama algılaması dahil)
 - **Klavye önce** — Komut paleti, Total Commander uyumlu tuşlar, yeniden atanabilir 120'den fazla kısayol
@@ -36,7 +36,7 @@ Unifyl, profesyonel araçları yerel cihaz üstü AI ile birleştiren macOS içi
 | Uzaktan bağlantılar | FTP, SFTP | Tüm protokoller + bulut |
 | Arşivler | ZIP | ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR/**ALZ** |
 
-> **Sürüm notu.** Mac App Store sürümü kum havuzunda çalışır ve Git panelini, Docker/Kubernetes'i, SSH tünellerini, satır içi terminali, bağlantı noktası ve süreç görüntüleyicilerini ya da ffmpeg tabanlı medya dönüştürmeyi içermez — macOS orada buna izin vermiyor. Geri kalan her şey aynıdır ve Pro her iki kanalda da aynı tek seferlik ücrettir. Bunlardan birine ihtiyacınız varsa doğrudan indirmeyi seçin.
+> **Sürüm notu.** Mac App Store sürümü kum havuzunda çalışır ve Git panelini, Docker'ı, SSH tünellerini, satır içi terminali, bağlantı noktası ve süreç görüntüleyicilerini ya da ffmpeg tabanlı medya dönüştürmeyi içermez — macOS orada buna izin vermiyor. Geri kalan her şey aynıdır ve Pro her iki kanalda da aynı tek seferlik ücrettir. Bunlardan birine ihtiyacınız varsa doğrudan indirmeyi seçin.
 
 Tek seferlik satın alma, abonelik yok. Mac App Store'dan ücretsiz indirilir (Pro, Uygulama İçi Satın Alma ile; Apple Kimliğinize bağlı, Aile Paylaşımı destekli) veya doğrudan indirilir (Pro, LemonSqueezy ile; en fazla 3 cihazda kullanılabilir). İlk açılışta 14 günlük ücretsiz Pro denemesi.
 

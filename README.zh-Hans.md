@@ -42,7 +42,7 @@ Unifyl 是面向 macOS 的双窗格文件管理器,将专业级强力工具与�
 - **下载自动整理**(2.0 新功能,Pro)— 关注“下载”文件夹和您添加的文件夹,为每个新文件建议去处,在您批准之前不移动任何文件;⌘Z 可撤销。任何语言的文件名都能匹配。
 - **双窗格** — 两个面板左右或上下排列,标签页、工作区,终端面板与快速终端(仅直接下载版)
 - **AI 驱动** — 语义搜索、AI 重命名、智能标记、重复检测 — 全部借助 Apple 的 Natural Language 与 Vision 框架在 Mac 本地运行
-- **远程与云** — FTP、SFTP、WebDAV、SMB、S3、Google Drive、Dropbox、OneDrive、Docker、Kubernetes
+- **远程与云** — FTP、SFTP、WebDAV、SMB、S3、Google Drive、Dropbox、OneDrive、Docker
 - **专业工具** — 批量重命名、文本/二进制/图像比较、目录同步、三方合并、EXIF 批量编辑
 - **压缩包作为虚拟文件夹** — ZIP、7z、TAR、GZ、BZ2、XZ、ZSTD、RAR(包含 CJK 旧式 ZIP 自动编码识别)
 - **键盘优先** — 命令面板、兼容 Total Commander 的按键、120 多个可重新绑定的快捷键
@@ -74,7 +74,7 @@ Unifyl 是面向 macOS 的双窗格文件管理器,将专业级强力工具与�
 | 远程连接 | FTP、SFTP | 全部协议 + 云存储 |
 | 压缩包 | ZIP | ZIP、7z、TAR、GZ、BZ2、XZ、ZSTD、RAR、**ALZ** |
 
-> **版本说明。** Mac App Store 版本运行在沙盒中，不包含 Git 面板、Docker/Kubernetes、SSH 隧道、内联终端、端口与进程查看器，以及基于 ffmpeg 的媒体转换 —— macOS 在那里不允许这些功能。其余部分完全相同，Pro 也是两边同样的一次性价格。如果你需要以上功能，请选择官网直接下载版。
+> **版本说明。** Mac App Store 版本运行在沙盒中，不包含 Git 面板、Docker、SSH 隧道、内联终端、端口与进程查看器，以及基于 ffmpeg 的媒体转换 —— macOS 在那里不允许这些功能。其余部分完全相同，Pro 也是两边同样的一次性价格。如果你需要以上功能，请选择官网直接下载版。
 
 一次性买断,无订阅。在 Mac App Store 免费下载(Pro 通过 App 内购买,绑定 Apple ID 并支持家人共享),或直接下载(Pro 通过 LemonSqueezy,最多可在 3 台设备上使用)。首次启动享 14 天 Pro 免费试用。
 

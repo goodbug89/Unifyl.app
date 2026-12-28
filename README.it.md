@@ -19,7 +19,7 @@ Unifyl è il gestore file a doppio pannello per macOS che combina strumenti prof
 - **Pilota automatico di Download** (novità della 2.0, Pro): osserva Download e le cartelle che aggiungi, propone una cartella per ogni nuovo file e non sposta nulla senza la tua approvazione; ⌘Z annulla. I nomi dei file vengono confrontati in qualsiasi lingua.
 - **Doppio pannello** — Due pannelli affiancati o uno sopra l'altro, tab, spazi di lavoro, pannello Terminale e Terminale rapido (solo download diretto)
 - **Alimentato da IA** — Ricerca semantica, rinomina con IA, tagging intelligente, rilevamento duplicati — tutto in locale sul Mac con i framework Natural Language e Vision di Apple
-- **Remoto & cloud** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker/Kubernetes
+- **Remoto & cloud** — FTP/SFTP/WebDAV/SMB/S3/Google Drive/Dropbox/OneDrive/Docker
 - **Strumenti professionali** — Rinomina batch, confronto testo/binario/immagine, sincronizzazione directory, merge a 3 vie, editor EXIF batch
 - **Archivi come cartelle virtuali** — ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR (incluso rilevamento codifica per ZIP CJK legacy)
 - **Tastiera prima di tutto** — Tavolozza comandi, tasti compatibili con Total Commander, oltre 120 scorciatoie riassegnabili
@@ -36,7 +36,7 @@ Unifyl è il gestore file a doppio pannello per macOS che combina strumenti prof
 | Connessioni remote | FTP, SFTP | Tutti i protocolli + cloud |
 | Archivi | ZIP | ZIP/7z/TAR/GZ/BZ2/XZ/ZSTD/RAR/**ALZ** |
 
-> **Nota sulle edizioni.** La versione del Mac App Store gira in sandbox e non include il pannello Git, Docker/Kubernetes, i tunnel SSH, il terminale integrato, i visualizzatori di porte e processi, né la conversione multimediale basata su ffmpeg — macOS non lo consente lì. Tutto il resto è identico, e Pro costa lo stesso pagamento una tantum in entrambi i casi. Scegli il download diretto se ti serve uno di questi.
+> **Nota sulle edizioni.** La versione del Mac App Store gira in sandbox e non include il pannello Git, Docker, i tunnel SSH, il terminale integrato, i visualizzatori di porte e processi, né la conversione multimediale basata su ffmpeg — macOS non lo consente lì. Tutto il resto è identico, e Pro costa lo stesso pagamento una tantum in entrambi i casi. Scegli il download diretto se ti serve uno di questi.
 
 Acquisto unico, nessun abbonamento. Download gratuito sul Mac App Store (Pro tramite acquisto in-app, legato al tuo ID Apple con In famiglia) o download diretto (Pro tramite LemonSqueezy, utilizzabile su un massimo di 3 dispositivi). Prova Pro gratuita di 14 giorni al primo avvio.
 

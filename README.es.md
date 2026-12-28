@@ -42,7 +42,7 @@ Unifyl es el gestor de archivos de doble panel para macOS que combina herramient
 - **Piloto automático de Descargas** (novedad en 2.0, Pro): vigila Descargas y las carpetas que añadas, propone una carpeta para cada archivo nuevo y no mueve nada sin tu aprobación; ⌘Z lo deshace. Los nombres de archivo se comparan en cualquier idioma.
 - **Doble panel** — Dos paneles, uno junto al otro o uno sobre otro, pestañas, espacios de trabajo, panel de terminal y Terminal rápido (solo descarga directa)
 - **Impulsado por IA** — Búsqueda semántica, renombrado por IA, etiquetado inteligente, detección de duplicados — todo local en el Mac con los frameworks Natural Language y Vision de Apple
-- **Remoto y nube** — FTP, SFTP, WebDAV, SMB, S3, Google Drive, Dropbox, OneDrive, Docker, Kubernetes
+- **Remoto y nube** — FTP, SFTP, WebDAV, SMB, S3, Google Drive, Dropbox, OneDrive, Docker
 - **Herramientas profesionales** — Renombrado por lotes, comparación de texto/binario/imagen, sincronización de directorios, fusión a 3 vías, edición masiva de EXIF
 - **Archivos como carpetas virtuales** — ZIP, 7z, TAR, GZ, BZ2, XZ, ZSTD, RAR (incluida la detección automática de codificación de ZIP heredados CJK)
 - **Teclado primero** — Paleta de comandos, teclas compatibles con Total Commander, más de 120 atajos reasignables
@@ -74,7 +74,7 @@ También disponible en el [Mac App Store](https://apps.apple.com/app/unifyl/id67
 | Conexiones remotas | FTP, SFTP | Todos los protocolos + almacenamiento en la nube |
 | Archivos | ZIP | ZIP, 7z, TAR, GZ, BZ2, XZ, ZSTD, RAR, **ALZ** |
 
-> **Nota sobre las ediciones.** La versión de la Mac App Store funciona en un entorno aislado y no incluye el panel de Git, Docker/Kubernetes, los túneles SSH, el terminal integrado, los visores de puertos y procesos, ni la conversión multimedia basada en ffmpeg — macOS no lo permite allí. Todo lo demás es idéntico, y Pro cuesta el mismo pago único en ambos casos. Elige la descarga directa si necesitas alguno de ellos.
+> **Nota sobre las ediciones.** La versión de la Mac App Store funciona en un entorno aislado y no incluye el panel de Git, Docker, los túneles SSH, el terminal integrado, los visores de puertos y procesos, ni la conversión multimedia basada en ffmpeg — macOS no lo permite allí. Todo lo demás es idéntico, y Pro cuesta el mismo pago único en ambos casos. Elige la descarga directa si necesitas alguno de ellos.
 
 Pago único, sin suscripción. Descarga gratuita en la Mac App Store (Pro mediante compra integrada, vinculada a tu ID de Apple con En familia) o descarga directa (Pro mediante LemonSqueezy, en hasta 3 dispositivos). Prueba Pro gratuita de 14 días al primer inicio.
 
