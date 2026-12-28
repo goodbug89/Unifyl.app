@@ -5,6 +5,243 @@ All notable changes to Unifyl will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] — 2026-12-28
+
+### Added
+
+- **Copied and moved files fly to the other panel.** Each name crosses over and
+  lands on its own row, and undo flies it back. More than ten files cross as one
+  pile with a count. It works in the list, Thumbnail and Brief views, with
+  archives and with servers. The copy never waits for it, and it is skipped when
+  you work faster than it does.
+- **Undo History goes back to a moment.** Drag the slider and every recorded
+  operation after that moment is undone, newest first, after one confirmation. It stops at the
+  first operation that can't be undone completely.
+- **Monthly Recap.** Tools ▸ Statistics turns a month's totals into a square
+  picture to save or share. It holds totals only, never a file name.
+- **The Dock icon shows the progress of a long transfer,** and bounces once when
+  it finishes while you are in another app.
+- **Quick Look opens out of the file's icon** and closes back into it.
+- **Trackpad taps** when a drag moves onto a folder and when the panel divider
+  reaches the exact middle, and the count and size of the selection roll to their
+  new value. Settings ▸ General ▸ Playful touches turns these and the flights
+  off; Reduce Motion turns off the flights.
+
+- **A finished copy, move or delete says so, with an Undo button.** The status
+  bar names how many items went where for eight seconds. The button takes back
+  that operation only; if you have done something since, it opens Undo History
+  instead.
+- **Documents, Desktop and Downloads are in the Go menu.**
+- **Search Subfolders Too.** When a filter matches nothing in the folder, a
+  second button carries the same pattern into Advanced Search.
+
+### Changed
+
+- **A first launch opens Home and Downloads side by side,** once the
+  introduction is closed, instead of Home twice. The introduction now says what
+  F5 and F6 do.
+- **The filter fields read "Filter this folder".** With "*.png or /regex/"
+  there, people took them for a search of the whole Mac. The tooltip still
+  teaches the patterns.
+
+### Fixed
+
+- **A mistyped license key says the key is invalid.** It used to report "Server error occurred. (404)". (Direct)
+- **An undo that kept a file says so.** When a copy had been edited since, undo
+  left it in place, as it should, but the message read as if everything had been
+  undone.
+- **Statistics count every copy and move.** ⌘D, ⇧⌘D and drags were missing from
+  the totals.
+- **Browse… in the F5 / F6 sheet no longer replaces the folder you pick.** With
+  one item selected, choosing Backup meant "copy it under the name Backup", and
+  Overwrite then replaced what was inside. It now goes into Backup, and so does
+  typing the path of an existing folder. Copying Photos into another folder
+  called Photos no longer nests it one level too deep.
+- **F5 and F6 on many small files no longer wait for the screen.** The window
+  was redrawn once per file; the progress now updates about ten times a second.
+- **The menu bar stops reading the whole folder on every cursor move,** which
+  slowed the arrow keys in folders with tens of thousands of files.
+- **Rename in the right-click menu renames.** It only marked the item. In the
+  list, the menu also acts on the row you clicked instead of the row the cursor
+  was on.
+- **Launch no longer waits on a Downloads permission prompt with no window
+  open.** With a disk image from Downloads mounted, which is how most people
+  first open Unifyl, reading its icon for the volumes button raised the prompt.
+- **Opening a file inside an archive no longer leads to a repeating error.** Once
+  the archive was moved or deleted, every return to Unifyl said an edit couldn't
+  be written back, even if nothing had been edited. A real edit that can't be
+  saved back is now reported once, and the edited file is still kept.
+- **A file being renamed keeps its old name until you press Return.** A folder
+  size or any other refresh arriving while you typed ended the edit and renamed
+  the file to the half-typed name.
+- **Escape in a panel's own filter shows all files again,** and ⌘A, marking by
+  pattern and F5, F6 or F8 only ever act on the rows the filter shows. When it
+  shows nothing, nothing is copied or deleted. A mark the filter hides counts
+  again once its row is back.
+- **Going back from a folder on this Mac to a server shows the server.** The
+  address was the server's, but the files listed, copied and moved were this
+  Mac's. A server that is no longer connected now says so, also when the panel is
+  connected to a different one.
+- **Deleting or renaming a folder named like its S3 bucket or Azure container
+  touches only that folder.** Deleting it emptied the whole bucket. A copied or
+  renamed S3 folder also keeps its files inside it; they landed beside it.
+- **WebDAV reports what the server refuses.** A refused upload counted as done,
+  and Folder Sync then removed the good copy on the server; a wrong password
+  looked like an empty folder.
+- **Google Drive, Dropbox and OneDrive transfers use the name you chose.** After
+  "Rename" in the conflict question, the existing file was replaced anyway.
+  (Direct)
+- **Showing a folder no longer runs commands stored in its .git folder,** and
+  opening a Markdown file no longer loads web pages or runs scripts. Links in a
+  Markdown preview don't open inside it any more.
+- **Cancel and Pause act at once, even inside one big file.** They used to wait
+  for the end of the file, and a dropped folder carried on to its end whatever
+  you did. A cancelled or failed copy no longer leaves a cut-off file or half a
+  folder under its real name.
+- **Quitting while files are copied, moved, packed or extracted asks first,** and
+  then stops the work. That includes backups, AI Organize, Downloads Auto-pilot,
+  macros, files dragged out of an archive, and undoing a move from another disk.
+- **A folder protected against deleting can be copied** with everything in it, as
+  can one file or folder into a folder that takes new files but lets none be
+  renamed.
+- **A macro step that fails half-way can be undone.** The files it had already
+  copied or moved were not in the undo history.
+- **A file can't slip into a password-protected archive without the password.**
+  Added files were stored readable for anyone, with no word about it. Unifyl now
+  refuses and says why.
+- **A document saved beside one you opened from an archive is kept.** "Save As"
+  offers that hidden folder, and Unifyl erased it at the next launch. It now says
+  where the file is, and also reports an edit whose archive has gone.
+- **Undo is safer.** Undoing a pasted folder or an edited copy keeps work you
+  added since and names it; undoing a renumbering (2, 3, 4 to 1, 2, 3) works and no
+  longer blocks older steps; and files that can't be put back are named.
+- **Unmarking after a large copy no longer freezes the window.** With 20,000
+  marked files it took fourteen seconds.
+- **Change Attributes starts with nothing switched on.** Return gave every marked
+  file the first one's date.
+- **Text Tools opens text only, and long files at once.** Return rewrote small
+  pictures and ZIP files as text, and a 60 KB log froze the app.
+- **Converting to MP3, WAV, AIFF or FLAC without ffmpeg says what is missing**
+  instead of ending the app.
+- **Marked rows are readable in the automatic theme on a light Mac,** and so is
+  the count on a pile of flying files.
+- **Replacing files from an archive waits until the archive has come out.** With
+  a wrong password, the files being replaced were already in the Trash and empty
+  ones stood in their place. Now nothing in the folder changes unless the whole
+  archive extracts. Extract Here on an ALZ archive replaced files without asking.
+  From a damaged archive, the files that could be read go into a new folder.
+- **Extracting leaves your own links alone.** Extract Here deleted a link in the
+  folder that pointed somewhere else, and then reported that extracting failed.
+- **⌥F9 asks for the password** of a protected archive instead of failing and
+  leaving empty files behind.
+- **Password-protected 7z archives open.** The right password was never used to
+  read the list of files, so extracting always failed. (Direct) A protected ZIP
+  made from a folder now asks for its password instead of failing.
+- **7z passwords stay out of the process list.** They were passed to the 7z tool
+  as an argument, which other accounts on the same Mac can read while it runs.
+  (Direct)
+- **A copy names the files it left out.** Files not yet downloaded from the
+  cloud, and pipes or devices, were skipped and the copy reported as complete.
+- **⌘Z after Copy As or Move As brings back the file it replaced.** It only
+  removed the new one.
+- **Deleting inside an archive too large to back up says it can't be undone.**
+  It promised an undo that did not exist for archives over 1 GB. If the backup
+  of a smaller one can't be made, nothing is deleted.
+- **Convert to PDF (⌃P) keeps the PDF it replaces.** The old one was deleted for
+  good before the conversion started, so a failed conversion lost it. It now
+  goes to the Trash, and only once the new one is ready. A PDF cut short by a
+  full disk no longer counts as ready.
+- **PDF Tools really converts text, Markdown and source files.** It reported
+  success without writing a PDF. If a PDF of that name exists, the new one gets
+  a number instead of being skipped.
+- **A folder keeps updating after you leave an archive in it,** and after it is
+  deleted and made again.
+- **Closing a tab shows the files of the tab behind it,** not an empty or
+  outdated list. The same goes for Close Other Tabs and Close Tabs to the Right.
+- **A server or drive that drops out for a moment no longer costs you the
+  marks.** They and the cursor come back with the folder, and the status bar
+  stops counting files that are not on screen.
+- **Entering an archive right after a refresh stays in the archive.** A slow
+  folder listing could finish later and cover it with the folder's files.
+- **Process Map no longer freezes the window** when an app has tens of thousands
+  of files open; its list took half a minute to read and now takes a moment.
+  (Direct)
+- **Folder Tree keeps the window responsive** while macOS asks for permission,
+  and no longer looks inside Desktop, Documents or Downloads until you open them
+  in the tree.
+- **F5, F6 and F8 on ".." say there is nothing selected** instead of opening a
+  sheet for 0 items.
+- **The title bar says TRIAL during the trial,** not FREE. The F5 sheet's file
+  mask shows its `*.*` hint, which came out as ".", and the introduction no
+  longer puts empty buttons in the toolbar.
+- **The keyboard can leave the toolbar filter.** After ⌘F and a pattern such
+  as `*.jpg`, Return or ↓ now goes back to the list with the filter kept and
+  the cursor on the first match, and Escape clears the filter and goes back
+  too. Before, Return did nothing and Tab landed on a toolbar button, so the
+  next keys were typed into the filter. ⌘F pressed in the field clears it and
+  returns to the list, as it was meant to.
+- **Marks clear after every copy and drag, not just some.** Copied and dragged
+  files are unmarked as they land, as F5 already did, in six places that kept
+  the marks: dragging to Finder, the Desktop or another app; dropping onto a
+  server panel; dropping into an archive, whether open in a panel or onto its
+  row; packing with ⌘F5 or Add to Archive; and a copy that was still running
+  when you switched tabs, which left the marks on the tab it started from. In
+  Thumbnail view, dragging a marked item now carries every marked item, as the
+  list does — before, it carried only the one under the mouse and left the
+  rest marked. Only what landed is unmarked: a folder marked in another tab
+  stays marked when one file inside it is copied, and dropping onto the tab
+  bar or a terminal copies nothing and unmarks nothing. Anything skipped or
+  that failed stays marked so you can try again, and Num / brings the marks
+  back, also on a tab you have switched away from.
+- **A Pro license bought on the website keeps working after LemonSqueezy
+  closes.** LemonSqueezy, which sells and checks Direct licenses, stops on
+  March 31, 2027. From then on a license it already confirmed stays Pro when
+  the license server can't be reached — before, Pro would have switched off
+  30 days later. A refusal from the license server that says nothing about the key
+  (HTTP 401 or 403) no longer removes the license at once; it counts as the
+  server being unreachable, like any other server error.
+- **App Uninstaller lists only the app's own files.** It matched on part of a
+  name, so Keynote's list held data belonging to Notes and Mail. Two copies of
+  an app that share their settings now list none of them.
+- **Cancel stops a compression.** It carried on in the background, and with
+  "Move to archive" the originals still went to the Trash. No half-made archive
+  is left either.
+- **Folder Sync leaves out what it cannot read.** A server folder that failed to
+  list counted as empty, so older files were copied over newer ones there.
+  Directory Compare, Incremental Backup and dropping files onto a server had the
+  same flaw.
+- **Reclaim Space and Duplicate Finder always keep one copy.** Every copy could
+  be picked when a file was also listed as large, or when the copy being kept
+  had been deleted or edited since the scan. The total also counted such files
+  twice.
+- **Incremental Backup updates changed files on another disk.** It could only
+  add new ones there.
+- **3-Way Merge no longer writes into the wrong conflict** after you edit one by
+  hand.
+- **Color tags and AI tags are added to a file's Finder tags** instead of
+  replacing them.
+- **Converting audio or video never writes over a file.** The new file gets a
+  number when the name is taken.
+- **Saving an audio tag keeps the others.** Saving a title removed the artwork,
+  genre and comments, and an empty artist or album made every tag unreadable.
+  Tags can be saved to M4A files only; a FLAC was turned into an M4A under its
+  old name, and other formats now say they are not supported. With several files,
+  only the title, artist or album you type in or tick is written; Return used to
+  give all of them the first song's.
+- **Genre, year, track number, BPM, key and album art are saved too.** Unifyl
+  said they were and dropped them. A track or BPM that isn't a number is refused
+  with a message.
+- **Splitting a file again moves the older parts to the Trash.** They were
+  overwritten, and leftover ones ended up in the next merge.
+- **A Pro license comes back after a long time offline.** After 31 days without
+  a connection the key was erased, so Pro stayed off even once online. (Direct)
+- **AI Command does nothing when it meets a word it doesn't know.**
+  "Delete everything except PDFs" picked the PDFs.
+  "Files in ~/Downloads" in Korean now means that folder instead of the open
+  one, and two kinds of file in one sentence select both.
+- **Two crashes:** indexing text with certain letters, such as a capital ẞ, and
+  editing the copyright or artist of a HEIC photo a second time.
+
 ## [2.0.7] — 2026-12-06
 
 ### Added
@@ -2727,7 +2964,8 @@ Initial public release.
 - **Themes & customization**: 12 built-in themes, custom editor, SVG icon packs, 120+ keyboard shortcuts.
 - **Cloud & remote**: FTP, SFTP, WebDAV, S3, Google Drive, Dropbox, OneDrive.
 
-[Unreleased]: https://github.com/goodbug89/Unifyl.app/compare/v2.0.7...HEAD
+[Unreleased]: https://github.com/goodbug89/Unifyl.app/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.1.0
 [2.0.7]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.7
 [2.0.6]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.6
 [2.0.4]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.4
