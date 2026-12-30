@@ -5,6 +5,79 @@ All notable changes to Unifyl will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] — 2026-12-30
+
+### Changed
+
+- **⌃S and the right-click menu's Add to Smart Folder are free.** They asked for
+  Pro, although the cart itself and adding Advanced Search results never did.
+  Search ▸ Smart Folders…, which finds files by a condition, stays Pro. With
+  nothing to add, ⌃S says so instead of asking for Pro.
+- **The automation editor no longer offers On File Event.** Nothing in the app
+  starts that trigger. An automation saved with it keeps it and says that it
+  never runs by itself.
+- **Large folders open and sort about ten times faster.** In a folder of 100,000
+  files on an M5 Pro, reading takes 0.2 s instead of 2 s, sorting by name 0.05 s
+  instead of 0.7 s and by extension 0.06 s instead of 2.7 s, and each letter
+  typed into the filter 0.02 s instead of 0.2 s. In a folder of more than 2,000
+  items, Finder tags appear a moment after the files.
+- **The window stays usable while a large folder opens.** With 98,000 files and
+  2,000 subfolders it was busy for 11 s after opening, now for about 1 s. Folder
+  sizes redrew both panels once for every 20 subfolders, and each time the other
+  panel counted the names the two have in common from the start.
+- **A refresh that finds nothing new leaves the list alone.** It used to compare
+  every row on screen again, which held the window up for a tenth of a second in
+  such a folder, and folder sizes went blank until they had been added up again.
+
+### Fixed
+
+- **Deleting in the Smart Folder no longer reaches a server or archive.** When
+  the panel it opened in was connected to a server or showed an archive, Delete
+  went to the item with the same path or name there. The panel now leaves the
+  server or archive while the Smart Folder is open and returns to it afterwards.
+  Going to another tab closes the Smart Folder.
+- **A saved layout brings back all its tabs.** Restore Layout opened the right
+  number of tabs, but only the last one in each panel went to its folder; the
+  others showed the folder that was open before. The tab that was in front is
+  remembered too, and a layout can be restored while a panel shows the Smart
+  Folder or an archive. Tabs on a server are left out of a layout: they came
+  back as the folder with the same path on this Mac.
+- **A scheduled Delete goes to the Trash.** Scheduled Tasks removed the item for
+  good, with no way back. It now moves it to the Trash, tasks you already have
+  included, and the operation is called Move to Trash. On a disk without a Trash
+  the item stays where it is and the run counts as failed.
+- **A scheduled Move keeps the file it replaces.** A file with the same name at
+  the destination was overwritten for good; it now goes to the Trash first. If it
+  can't, both files stay where they were and the run counts as failed. A
+  scheduled Copy still overwrites, so a daily copy doesn't fill the Trash.
+- **Scheduled tasks have no time limit.** A copy or move of more than five minutes
+  was listed as stopped although it went on and finished.
+- **Smart Tagging suggests a tag once.** With files tagged by an earlier version
+  it could offer the English and the translated name together.
+- **The AI Search introduction shows its whole buttons.** Index Home Folder was
+  cut off in German, French, Russian and Japanese.
+- **The upgrade sheet, the tips and the manual say what the app does,** in all 15
+  languages. They promised a REST API tool, regular expressions in Content
+  Search, a free Reclaim Space scan, old versions in Incremental Backup, scripts
+  that start on file events, and ⇧⌘H for the folder heatmap. The manual now also
+  says that a file replaced on a server can't be brought back.
+- **The automation editor shows the whole name.** The menus beside it left room
+  for six letters and hid the word next to the switch.
+- **Schedules speak your language.** The preset names, the next run, the warning
+  about an invalid schedule and the result of a run were English everywhere, in
+  the automation editor and in Scheduled Tasks.
+- **About 190 texts that were English in every language are translated.** The
+  questions before Compare Directories copies over or deletes a file, the reasons
+  behind archive, server, cloud and conversion errors, file tooltips, what
+  VoiceOver reads for a file, progress lines, preview notes, suggested tags and
+  the names of the built-in automations. Folder Suggestions names new folders in
+  your language and goes on using an English one it made earlier. Messages from
+  outside tools and the column names of exported CSV files stay as they are.
+- **Asking for a password again when 7-Zip is missing.** Opening an encrypted
+  archive without it said the password was wrong; it now says what to install.
+- **The manual's tables fit the Help window** in all 15 languages. The widest ran
+  past the right edge and hid the FREE and PRO columns.
+
 ## [2.1.0] — 2026-12-28
 
 ### Added
@@ -2964,7 +3037,8 @@ Initial public release.
 - **Themes & customization**: 12 built-in themes, custom editor, SVG icon packs, 120+ keyboard shortcuts.
 - **Cloud & remote**: FTP, SFTP, WebDAV, S3, Google Drive, Dropbox, OneDrive.
 
-[Unreleased]: https://github.com/goodbug89/Unifyl.app/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/goodbug89/Unifyl.app/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.1.1
 [2.1.0]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.1.0
 [2.0.7]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.7
 [2.0.6]: https://github.com/goodbug89/Unifyl.app/releases/tag/v2.0.6
